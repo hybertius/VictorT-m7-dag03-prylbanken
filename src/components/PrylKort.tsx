@@ -16,8 +16,6 @@ type PrylKortProps = {
 };
 
 export default function PrylKort({ pryl, favorit, onToggleFavorit }: PrylKortProps) {
-  void favorit;
-  void onToggleFavorit;
   return (
     <article className={styles.kort}>
       <div className={styles.bild} aria-hidden="true">
@@ -29,6 +27,14 @@ export default function PrylKort({ pryl, favorit, onToggleFavorit }: PrylKortPro
       <p className={styles.pris}>{formatPris(pryl.prisPerDag)} per dag</p>
       <StatusBadge ledig={pryl.ledig} />
       <Button disabled={!pryl.ledig}>Låna</Button>
+      <Button
+        variant="sekundar"
+        pressed={favorit}
+        etikett={`Favorit: ${pryl.namn}`}
+        onClick={() => onToggleFavorit(pryl.id)}
+      >
+        {favorit ? "♥" : "♡"}
+      </Button>
     </article>
   );
 }
